@@ -1,0 +1,14 @@
+**/.git
+**/.gitignore
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/.env
+**/node_modules
+**/.DS_Store
+**/Thumbs.db
+**/.vscode
+**/logs/
+**/*.pyc
+**/*.pyo
+**/*.db

@@ -1,0 +1,31 @@
+﻿# 🤖 Python Automatizační Systém - Fullstack nástroj pro automatizaci výroby, monitoring strojů a MES integrace.
+
+## Backend
+- **Python 3** - hlavní jazyk automatizace
+- **FastAPI** - REST API pro sběr a správu dat
+- **SQLAlchemy** - ORM vrstva nad databází
+- **SQLite** - lehká databáze pro lokální provoz
+- **APScheduler** - plánované úlohy a automatické procesy
+
+## Frontend
+- **React 18** - webové rozhraní pro monitoring
+- **JavaScript (ES6+)** - klientská logika
+- **Vite** - vývoj a build frontend části
+- **CSS3** - responzivní vizualizace dat
+
+## ✨ Funkce
+- **MES modul** - řízení výrobních zakázek a evidence výroby
+- **Monitoring strojů** - sběr telemetrie (teplota, tlak, vibrace, výkon)
+- **Detekce anomálií** - pravidla a prahové hodnoty pro alerty
+- **Simulátor zařízení** - testování a vývoj bez reálných strojů
+- **Plánované úlohy** - automatický sběr dat a periodické akce
+- **Export dat** - API výstupy a reporty
+- **Integrace** - propojení s MES systémem
+- **Přehled výroby** - kontrola stavu zakázek a výkonu
+
+## 📋 Hlavní části
+1. **app/main.py** - vstupní bod FastAPI aplikace
+2. **app/models.py + schemas.py** - datové modely a validace
+3. **app/services.py** - business logika
+4. **app/simulator.py** - simulace strojových dat
+5. **app/scheduler.py + integration.py** - automatizace a integrace

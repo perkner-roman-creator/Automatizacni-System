@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # Python FastAPI Backend
+  python-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: automation-toolkit-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "sqlite:///./automation.db"
+      SIMULATOR_ENABLED: "True"
+      SCHEDULER_ENABLED: "True"
+    volumes:
+      - ./app:/app/app
+      - ./automation.db:/app/automation.db
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - automation-network
+
+  # React Frontend
+  python-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: automation-toolkit-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      python-api:
+        condition: service_healthy
+    environment:
+      VITE_API_URL: http://localhost:8000
+    networks:
+      - automation-network
+
+networks:
+  automation-network:
+    driver: bridge
+
+volumes:
+  automation-data:
